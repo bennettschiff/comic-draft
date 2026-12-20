@@ -35,6 +35,8 @@ function captureParam() {
   if (!p.has("capture")) return null;
   return isCat(p.get("capture")) ? p.get("capture") : "general";
 }
+// A widget "spark" is only ever shown as placeholder text, never saved.
+const sparkParam = () => (new URLSearchParams(window.location.search).get("spark") || "").slice(0, 140);
 
 export default function App() {
   const { auth } = useStoreState();
@@ -48,7 +50,7 @@ export default function App() {
     <style>{GLOBAL_CSS}</style>
     {auth === "checking" ? <Splash />
       : auth !== "in" ? <Login unconfigured={auth === "unconfigured"} />
-      : capture ? <CaptureView initial={capture} onDone={doneCapturing} />
+      : capture ? <CaptureView initial={capture} spark={sparkParam()} onDone={doneCapturing} />
       : <Workspace />}
   </>;
 }

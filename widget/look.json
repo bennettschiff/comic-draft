@@ -1,0 +1,15 @@
+{
+  "level": 4,
+  "use": "personal",
+  "core": "4 tap targets: Character, Scene, Joke, Idea, each opens quick capture in that category",
+  "asked": "colorful and interactive",
+  "theme": false,
+  "build": "pushups",
+  "things": ["index cards", "sticky notes", "speech bubbles", "microphone", "clapperboard", "spotlight"],
+  "ideas": [
+    {"name": "Index card deck", "body": "4 bright index cards, one per category, a ruled top line, typewriter labels", "holds": "each card is a category link with its icon and name", "detail": "no corkboard, no pins, no paper texture", "own": false, "ground": "#15130D, #FF5C8A, #3FB7FF, #FFC93C, #7CE38B; dark twin same", "type": "monospaced", "rows": "cards in a 2x2 grid or a row of 4", "fit": 5, "calm": false},
+    {"name": "Speech bubbles", "body": "4 colored speech bubbles with tails, scattered", "holds": "each bubble is a category", "detail": "no faces, no characters", "own": false, "ground": "#1B1530, #FF7AB6, #6FD3FF, #FFD84D, #8CF0A0", "type": "rounded", "rows": "bubbles in a loose grid", "fit": 3, "calm": false},
+    {"name": "Spotlight", "body": "a pale spotlight circle on a deep stage color with 4 colored chips under it", "holds": "the chips are the categories, the light frames the title", "detail": "no stage, no curtains", "own": false, "ground": "#0E1A3A, #FFF3C4, #FF5C8A, #3FB7FF", "type": "default", "rows": "chips in a row", "fit": 2, "calm": false},
+    {"name": "Plain card", "body": "white card, ink title, 4 rows each with a colored icon", "holds": "each row is a category link", "detail": "no color fields", "own": false, "ground": "#FFFFFF, #1C1C1E, #8E8E93; dark #1C1C1E", "type": "default", "rows": "icon, name, chevron", "fit": 4, "calm": true}
+  ]
+}

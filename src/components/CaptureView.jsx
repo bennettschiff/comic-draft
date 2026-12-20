@@ -13,7 +13,7 @@ const SYNC_LABEL = {
   offline: "Offline: saved on this device", error: "Will retry sync", idle: "Connecting…",
 };
 
-export default function CaptureView({ initial, onDone }) {
+export default function CaptureView({ initial, spark, onDone }) {
   const [cat, setCat] = useState(initial);
   const [text, setText] = useState("");
   const [saved, setSaved] = useState([]); // this session, newest first
@@ -67,7 +67,7 @@ export default function CaptureView({ initial, onDone }) {
       <div style={{flex:1,display:"flex",flexDirection:"column",padding:"16px",maxWidth:"680px",width:"100%",margin:"0 auto"}}>
         <textarea ref={box} value={text} onChange={e => setText(e.target.value)} autoFocus rows={6}
           onKeyDown={e => { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); save(); } }}
-          placeholder={c.hint} aria-label={`New ${c.label.toLowerCase()} idea`}
+          placeholder={spark && cat === initial && saved.length === 0 ? `✨ ${spark}` : c.hint} aria-label={`New ${c.label.toLowerCase()} idea`}
           style={{width:"100%",background:T.card,border:`2px solid ${c.color}`,borderRadius:"16px",outline:"none",resize:"vertical",
             color:T.text,fontSize:"17px",lineHeight:1.5,padding:"14px 16px",caretColor:c.color,fontFamily:T.mono,minHeight:"160px"}} />
 

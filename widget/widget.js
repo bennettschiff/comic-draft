@@ -33,7 +33,7 @@ const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: IN
 function card(c, w, h, kind) {
   const label = "New " + c.label.toLowerCase();
   const face = kind === "icon"
-    ? Icon(c.icon, { font: 28, style: "fill", color: c.ink, label })
+    ? Icon(c.icon, { font: kind === "icon" && h > 90 ? 34 : 28, style: "fill", color: c.ink, label })
     : kind === "row"
       ? HStack({ spacing: 8, padding: { horizontal: 12 }, ...FULL, frameAlign: "leading" },
           Icon(c.icon, { font: 28, style: "fill", color: c.ink }), t(c.label, 15, "semibold", { color: c.ink }))
@@ -43,6 +43,12 @@ function card(c, w, h, kind) {
           t(c.label, 15, "semibold", { color: c.ink }));
   return Link(linkOf(c.id), ZStack({ width: w, height: h, label },
     RoundedRectangle({ fill: c.color, radius: 14 }), face));
+}
+
+// 1 row of 4 icon cards, each as tall as the room.
+function strip(w, h) {
+  const cw = (w - 24) / 4;
+  return HStack({ spacing: 8 }, CATS.map(c => card(c, cw, h, "icon")));
 }
 
 function deck(w, h, kind) {
@@ -83,10 +89,10 @@ widget = {
   render(ctx) {
     const f = ctx.family, W = ctx.width - 32, H = ctx.height - 32, s = ctx.state.spark ?? 0;
     const root = { containerBackground: { linear: [GROUND, GROUND] }, tint: CATS[0].color, color: INK, lineGap: 3, padding: 0, ...FULL };
-    const title = (font = 20) => t("Brain dump", font, "bold", { height: font === 20 ? 28 : 20, padding: { leading: 4 }, maxWidth: "infinity", frameAlign: "leading", accentable: true });
+    const title = (font = 20) => t("Brain Dump", font, "bold", { height: font === 20 ? 28 : 20, padding: { leading: 4 }, maxWidth: "infinity", frameAlign: "leading", accentable: true });
 
     if (f === "small") return VStack({ ...root, spacing: 4 }, title(17), deck(W, H - 24, "icon"));
-    if (f === "medium") return VStack({ ...root, spacing: 4 }, title(), deck(W, H - 32, "row"));
+    if (f === "medium") return VStack(root, strip(W, H));
 
     if (f === "extraWide") {
       const colW = (W - 32) / 2;

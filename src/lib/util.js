@@ -44,3 +44,6 @@ export const avgRating = perfs =>
 export const byNewest = (a, b) => (b.updated || b.created || 0) - (a.updated || a.created || 0);
 
 export const shortDate = ts => new Date(ts).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+// #tags written inside an idea, lowercased. Reads the text; never changes it.
+export const tagsOf = text => [...new Set((text.match(/#[\w-]+/g) || []).map(t => t.slice(1).toLowerCase()))];

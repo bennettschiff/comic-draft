@@ -10,6 +10,8 @@ import ScriptsView from "./components/ScriptsView";
 import StandupView, { newBit } from "./components/StandupView";
 import SetsView from "./components/SetsView";
 import SearchView from "./components/SearchView";
+import CaptureView from "./components/CaptureView";
+import { isCat } from "./lib/categories";
 
 const TABS = [
   ["ideas",   "💡", "Ideas"],
@@ -27,11 +29,27 @@ const loadNav = () => { try { return JSON.parse(localStorage.getItem(NAV_KEY)) |
 
 init();
 
+// The Home Screen widget opens /?capture=<category> for a quick brain dump.
+function captureParam() {
+  const p = new URLSearchParams(window.location.search);
+  if (!p.has("capture")) return null;
+  return isCat(p.get("capture")) ? p.get("capture") : "general";
+}
+
 export default function App() {
   const { auth } = useStoreState();
+  const [capture, setCapture] = useState(captureParam);
+  const doneCapturing = () => {
+    window.history.replaceState(null, "", window.location.pathname);
+    try { localStorage.setItem(NAV_KEY, JSON.stringify({ ...loadNav(), view: "ideas" })); } catch { /* private mode */ }
+    setCapture(null);
+  };
   return <>
     <style>{GLOBAL_CSS}</style>
-    {auth === "checking" ? <Splash /> : auth === "in" ? <Workspace /> : <Login unconfigured={auth === "unconfigured"} />}
+    {auth === "checking" ? <Splash />
+      : auth !== "in" ? <Login unconfigured={auth === "unconfigured"} />
+      : capture ? <CaptureView initial={capture} onDone={doneCapturing} />
+      : <Workspace />}
   </>;
 }
 
